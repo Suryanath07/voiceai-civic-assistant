@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CivicVoice AI - AI-Powered Civic Safety Platform</title>
+  
+  <!-- Google Fonts: Outfit & Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Google Maps MarkerClusterer Library CDN -->
+  <script src="https://unpkg.com/@googlemaps/markerclusterer/dist/index.min.js"></script>
+  
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Application Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="civic-theme">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="brand" onclick="navigateTo('home')">
+        <div class="brand-icon">
+          <i class="fa-solid fa-shield-halved"></i>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">CivicVoice <span class="badge-ai">AI</span></span>
+          <span class="brand-subtitle">Report smarter. Make communities safer.</span>
+        </div>
+      </div>
+
+      <nav class="nav-links">
+        <button class="nav-link active" id="nav-home" onclick="navigateTo('home')">
+          <i class="fa-solid fa-house"></i> Home
+        </button>
+        <button class="nav-link feature-highlight" id="nav-duplicate" onclick="navigateTo('duplicate')">
+          <i class="fa-solid fa-copy"></i> Duplicate Detection
+        </button>
+        <button class="nav-link feature-highlight" id="nav-map" onclick="navigateTo('map')">
+          <i class="fa-solid fa-map-location-dot"></i> Safety Map
+        </button>
+        <button class="nav-link feature-highlight" id="nav-community" onclick="navigateTo('community')">
+          <i class="fa-solid fa-users-gear"></i> Community Helpers
+        </button>
+        <button class="nav-link" id="nav-voice" onclick="navigateTo('voice')">
+          <i class="fa-solid fa-microphone-lines"></i> Voice AI
+        </button>
+        <button class="nav-link" id="nav-citizen" onclick="navigateTo('citizen')">
+          <i class="fa-solid fa-user-circle"></i> Citizen Portal
+        </button>
+        <button class="nav-link admin-nav-btn" id="nav-admin" onclick="navigateTo('admin')">
+          <i class="fa-solid fa-chart-line"></i> Admin Command
+        </button>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Mode / Role Toggle Pill for Presentation -->
+        <div class="role-selector-pill">
+          <i class="fa-solid fa-user-shield"></i>
+          <select id="user-role-toggle" onchange="handleRoleSwitch(this.value)">
+            <option value="Citizen">Role: Citizen</option>
+            <option value="Admin">Role: Admin Commander</option>
+            <option value="Volunteer">Role: Community Helper</option>
+          </select>
+        </div>
+
+        <button class="btn btn-primary" onclick="openNewReportModal()">
+          <i class="fa-solid fa-plus"></i> Report Issue
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main View Container for Single Page Application Router -->
+  <main class="main-content">
+
+    <!-- VIEW 01: HOME PAGE -->
+    <section id="view-home" class="view-page active">
+      <!-- Hero Section -->
+      <div class="hero-container">
+        <div class="hero-badge">
+          <span class="pulse-dot green"></span> Next-Gen AI Civic Safety Platform
+        </div>
+        <h1 class="hero-title">Report smarter.<br><span class="hero-gradient-text">Make communities safer.</span></h1>
+        <p class="hero-subtext">
+          Use AI to report civic issues, prevent duplicate complaints, visualize road-safety risks in real-time, and connect communities with municipal action.
+        </p>
+
+        <div class="hero-buttons">
+          <button class="btn btn-hero-primary" onclick="navigateTo('duplicate')">
+            <i class="fa-solid fa-file-circle-check"></i> Report an Issue
+          </button>
+          <button class="btn btn-hero-secondary" onclick="navigateTo('map')">
+            <i class="fa-solid fa-map"></i> Explore Safety Map
+          </button>
+        </div>
+      </div>
+
+      <!-- Core Features Cards Spotlight -->
+      <div class="features-spotlight-container">
+        <div class="section-title-wrapper">
+          <span class="section-tag">THREE CORE INNOVATIONS</span>
+          <h2>Intelligent Civic Coordination Engine</h2>
+          <p>Connecting citizens, artificial intelligence, volunteers, and municipal teams seamlessly.</p>
+        </div>
+
+        <div class="features-grid">
+          <!-- Card 01: Duplicate Detection -->
+          <div class="feature-card">
+            <div class="feature-num">01</div>
+            <div class="feature-icon icon-cyan">
+              <i class="fa-solid fa-clone"></i>
+            </div>
+            <h3>AI Duplicate Complaint Detection</h3>
+            <p class="feature-desc">Prevents repeated duplicate complaints using real-time text similarity, category matching, and GPS proximity algorithms.</p>
+            <div class="feature-benefit">
+              <i class="fa-solid fa-shield-check"></i> Eliminates municipal backlog & focuses resources on new hazards.
+            </div>
+            <button class="btn btn-outline" onclick="navigateTo('duplicate')">
+              Explore Duplicate Verification <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+
+          <!-- Card 02: Road-Safety Map -->
+          <div class="feature-card highlighted-card">
+            <div class="feature-num">02</div>
+            <div class="feature-icon icon-rose">
+              <i class="fa-solid fa-map-pin"></i>
+            </div>
+            <h3>Interactive Road-Safety Map</h3>
+            <p class="feature-desc">Command-center map visualizing potholes, traffic hazards, waterlogging, and accident-prone zones with severity color codes.</p>
+            <div class="feature-benefit">
+              <i class="fa-solid fa-triangle-exclamation"></i> Real-time density clustering & priority level alerts.
+            </div>
+            <button class="btn btn-primary" onclick="navigateTo('map')">
+              Explore Safety Map <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+
+          <!-- Card 03: Community Helpers -->
+          <div class="feature-card">
+            <div class="feature-num">03</div>
+            <div class="feature-icon icon-emerald">
+              <i class="fa-solid fa-hand-holding-heart"></i>
+            </div>
+            <h3>Community / Volunteer Connection</h3>
+            <p class="feature-desc">Directly links citizens and non-administrative complaints with verified local volunteer teams for rapid response.</p>
+            <div class="feature-benefit">
+              <i class="fa-solid fa-people-group"></i> Transparent request lifecycle (Requested → In Progress → Completed).
+            </div>
+            <button class="btn btn-outline" onclick="navigateTo('community')">
+              Explore Volunteer Helpers <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Platform Statistics -->
+      <div class="stats-banner-container">
+        <div class="stat-box">
+          <div class="stat-number" id="home-stat-total">0</div>
+          <div class="stat-label">Total Reports</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-box">
+          <div class="stat-number" id="home-stat-resolved">0</div>
+          <div class="stat-label">Resolved Issues</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-box">
+          <div class="stat-number text-rose" id="home-stat-high">0</div>
+          <div class="stat-label">High-Risk Issues</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-box">
+          <div class="stat-number text-emerald" id="home-stat-connections">0</div>
+          <div class="stat-label">Community Connections</div>
+        </div>
+      </div>
+
+      <!-- Simplified Workflow Diagram -->
+      <div class="workflow-container">
+        <div class="section-title-wrapper">
+          <span class="section-tag">THE CIVICVOICE ARCHITECTURE</span>
+          <h2>From Citizen Report to Verified Resolution</h2>
+        </div>
+
+        <div class="workflow-steps">
+          <div class="step-card">
+            <div class="step-icon"><i class="fa-solid fa-bullhorn"></i></div>
+            <div class="step-title">1. REPORT</div>
+            <div class="step-desc">Voice or Text submission</div>
+          </div>
+          <div class="step-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+
+          <div class="step-card">
+            <div class="step-icon"><i class="fa-solid fa-brain"></i></div>
+            <div class="step-title">2. AI ANALYSIS</div>
+            <div class="step-desc">NLP Priority & Category tag</div>
+          </div>
+          <div class="step-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+
+          <div class="step-card">
+            <div class="step-icon"><i class="fa-solid fa-clone"></i></div>
+            <div class="step-title">3. DUPLICATE CHECK</div>
+            <div class="step-desc">Proximity & Text verification</div>
+          </div>
+          <div class="step-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+
+          <div class="step-card">
+            <div class="step-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+            <div class="step-title">4. MAP INTELLIGENCE</div>
+            <div class="step-desc">Command-center safety plotting</div>
+          </div>
+          <div class="step-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+
+          <div class="step-card">
+            <div class="step-icon"><i class="fa-solid fa-hand-holding-hand"></i></div>
+            <div class="step-title">5. COMMUNITY</div>
+            <div class="step-desc">Volunteer group connection</div>
+          </div>
+          <div class="step-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+
+          <div class="step-card">
+            <div class="step-icon"><i class="fa-solid fa-circle-check"></i></div>
+            <div class="step-title">6. RESOLUTION</div>
+            <div class="step-desc">Verified municipal dispatch</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 02: CORE FEATURE 01 - AI DUPLICATE COMPLAINT DETECTION -->
+    <section id="view-duplicate" class="view-page">
+      <div class="page-header">
+        <div>
+          <span class="badge-tag">CORE FEATURE 01</span>
+          <h2>AI Duplicate Complaint Detection</h2>
+          <p>Prevents multiple citizens from submitting identical civic reports. Verified against existing database using NLP & GPS proximity.</p>
+        </div>
+      </div>
+
+      <div class="duplicate-layout">
+        <!-- Input Form Side -->
+        <div class="panel-card">
+          <div class="card-header-styled">
+            <i class="fa-solid fa-pen-to-square"></i> candidate Complaint Details
+          </div>
+
+          <form id="duplicate-check-form" onsubmit="handleDuplicateCheckSubmit(event)">
+            <div class="form-group">
+              <label>Complaint Title *</label>
+              <input type="text" id="dup-title" required placeholder="e.g. Deep Pothole on 5th Avenue & Elm St">
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>Category *</label>
+                <select id="dup-category" required>
+                  <option value="Roads & Infrastructure">Roads & Infrastructure</option>
+                  <option value="Sanitation & Waste">Sanitation & Waste</option>
+                  <option value="Water & Utilities">Water & Utilities</option>
+                  <option value="Public Lighting">Public Lighting</option>
+                  <option value="Municipal Services">Municipal Services</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>Location / Ward *</label>
+                <input type="text" id="dup-location" required placeholder="e.g. 5th Ave & Elm St, Ward 4">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>GPS Latitude</label>
+                <input type="number" step="any" id="dup-lat" placeholder="e.g. 13.0839">
+              </div>
+              <div class="form-group">
+                <label>GPS Longitude</label>
+                <input type="number" step="any" id="dup-lng" placeholder="e.g. 80.2700">
+              </div>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="fetchDeviceLocation('dup-lat', 'dup-lng', 'dup-location')" style="margin-bottom: 1rem;">
+              <i class="fa-solid fa-location-crosshairs"></i> Use My GPS Location
+            </button>
+
+            <div class="form-group">
+              <label>Photo Evidence (Optional)</label>
+              <input type="file" id="dup-photo-input" accept="image/*" onchange="previewImage(this, 'dup-photo-preview')">
+              <div id="dup-photo-preview" class="photo-preview-box"></div>
+            </div>
+
+            <div class="form-group">
+              <label>Detailed Description *</label>
+              <textarea id="dup-description" rows="4" required placeholder="Describe the hazard, severity, and exact surroundings..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block btn-lg" id="run-dup-btn">
+              <i class="fa-solid fa-wand-magic-sparkles"></i> Run AI Duplicate Check
+            </button>
+          </form>
+        </div>
+
+        <!-- Verification Results Side -->
+        <div class="panel-card">
+          <div class="card-header-styled">
+            <i class="fa-solid fa-robot"></i> AI Verification Result
+          </div>
+
+          <div id="duplicate-result-container" class="duplicate-result-placeholder">
+            <div class="empty-state">
+              <i class="fa-solid fa-shield-halved empty-icon"></i>
+              <h4>AI Guard Standing By</h4>
+              <p>Enter complaint details on the left and click "Run AI Duplicate Check" to compare against existing municipal issues.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 03: CORE FEATURE 02 - INTERACTIVE ROAD-SAFETY INTELLIGENCE MAP -->
+    <section id="view-map" class="view-page">
+      <div class="page-header">
+        <div>
+          <span class="badge-tag">CORE FEATURE 02</span>
+          <h2>Road-Safety Intelligence Map</h2>
+          <p>Municipal Command-Center Map tracking potholes, traffic hazards, broken lights, and high-risk clusters in real time.</p>
+        </div>
+      </div>
+
+      <!-- Map Command Controls & Filters -->
+      <div class="map-controls-bar">
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="map-search" placeholder="Search location or issue..." onkeyup="filterMapMarkers()">
+        </div>
+
+        <select id="map-filter-category" class="filter-select" onchange="filterMapMarkers()">
+          <option value="ALL">All Categories</option>
+          <option value="Roads & Infrastructure">Roads & Infrastructure</option>
+          <option value="Sanitation & Waste">Sanitation & Waste</option>
+          <option value="Water & Utilities">Water & Utilities</option>
+          <option value="Public Lighting">Public Lighting</option>
+        </select>
+
+        <select id="map-filter-priority" class="filter-select" onchange="filterMapMarkers()">
+          <option value="ALL">All Priorities</option>
+          <option value="High">🔴 High Priority</option>
+          <option value="Medium">🟠 Medium Priority</option>
+          <option value="Low">🟢 Low Priority</option>
+        </select>
+
+        <select id="map-filter-status" class="filter-select" onchange="filterMapMarkers()">
+          <option value="ALL">All Statuses</option>
+          <option value="Submitted">Submitted</option>
+          <option value="Pending">Pending</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Resolved">Resolved</option>
+        </select>
+
+        <button class="btn btn-secondary" id="btn-my-location" onclick="centerMapOnUser()" title="Center map on your live location pin">
+          <i class="fa-solid fa-location-crosshairs text-cyan"></i> My Location
+        </button>
+
+        <button class="btn btn-secondary" id="btn-toggle-live-tracking" onclick="toggleLiveTracking()" title="Toggle live GPS tracking">
+          <i class="fa-solid fa-satellite-dish"></i> <span id="live-tracking-text">Track Live</span>
+        </button>
+
+        <button class="btn btn-icon" title="Reset Filters" onclick="resetMapFilters()">
+          <i class="fa-solid fa-rotate-left"></i>
+        </button>
+      </div>
+
+      <!-- Map Canvas & Analytics Overlay Grid -->
+      <div class="map-workspace">
+        <!-- Live GPS Status Pill Overlay -->
+        <div id="live-location-status-pill" class="live-location-pill" style="display: none;">
+          <span class="live-pill-pulse"></span>
+          <span id="live-pill-address" class="live-pill-addr">Detecting location...</span>
+          <span id="live-pill-accuracy" class="live-pill-acc">±0m</span>
+        </div>
+
+        <div id="safety-map" class="map-container"></div>
+
+        <!-- Google Maps Configuration Required Fallback State Overlay -->
+        <div id="map-fallback-overlay" class="map-fallback-card" style="display: none;">
+          <div class="fallback-content">
+            <div class="fallback-icon-box">
+              <i class="fa-solid fa-map-location-dot"></i>
+            </div>
+            <h3>Google Maps configuration required</h3>
+            <p>Add your Google Maps API key to the environment configuration (<code>GOOGLE_MAPS_API_KEY</code>) to enable the live map.</p>
+            <div class="fallback-actions">
+              <button class="btn btn-primary" onclick="retryGoogleMapsLoad()">
+                <i class="fa-solid fa-rotate-right"></i> Retry Loading Google Maps
+              </button>
+            </div>
+            <div class="fallback-note">
+              <i class="fa-solid fa-shield-halved"></i> Note: Location coordinates, duplicate detection, and civic reporting continue to function normally.
+            </div>
+          </div>
+        </div>
+
+        <!-- Municipal Command Analytics Card -->
+        <div class="map-analytics-overlay">
+          <h4><i class="fa-solid fa-chart-line text-cyan"></i> Safety Intelligence Panel</h4>
+          
+          <div class="analytics-stat-row">
+            <span>Active Safety Issues:</span>
+            <strong id="map-stat-active">0</strong>
+          </div>
+          <div class="analytics-stat-row">
+            <span>High-Risk Locations:</span>
+            <strong class="text-rose" id="map-stat-high">0</strong>
+          </div>
+          <div class="analytics-stat-row">
+            <span>Reports This Week:</span>
+            <strong id="map-stat-total">0</strong>
+          </div>
+          <div class="analytics-stat-row">
+            <span>Resolved Issues:</span>
+            <strong class="text-emerald" id="map-stat-resolved">0</strong>
+          </div>
+
+          <hr class="overlay-divider">
+          
+          <div class="map-legend">
+            <span class="legend-title">Priority Indicators:</span>
+            <div class="legend-item"><span class="marker-dot red"></span> High Severity / Critical Hazard</div>
+            <div class="legend-item"><span class="marker-dot orange"></span> Medium Priority Hazard</div>
+            <div class="legend-item"><span class="marker-dot green"></span> Low Priority / Scheduled Maintenance</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 04: CORE FEATURE 03 - COMMUNITY / VOLUNTEER CONNECTION -->
+    <section id="view-community" class="view-page">
+      <div class="page-header">
+        <div>
+          <span class="badge-tag">CORE FEATURE 03</span>
+          <h2>Community Helpers & Volunteers</h2>
+          <p>Connecting citizens and civic issues with verified volunteer groups for rapid local action.</p>
+        </div>
+      </div>
+
+      <!-- Volunteer Search Controls -->
+      <div class="filter-controls-bar">
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="volunteer-search" placeholder="Search volunteer groups or skills..." onkeyup="filterVolunteers()">
+        </div>
+
+        <select id="vol-filter-area" class="filter-select" onchange="filterVolunteers()">
+          <option value="ALL">All Areas / Wards</option>
+          <option value="Central">Central Ward</option>
+          <option value="North">North Ward</option>
+          <option value="South">South Ward</option>
+        </select>
+
+        <select id="vol-filter-skill" class="filter-select" onchange="filterVolunteers()">
+          <option value="ALL">All Skills</option>
+          <option value="Road Safety">Road Safety</option>
+          <option value="Sanitation">Sanitation</option>
+          <option value="Electrical">Electrical</option>
+          <option value="Flood">Flood & Water</option>
+        </select>
+
+        <select id="vol-filter-avail" class="filter-select" onchange="filterVolunteers()">
+          <option value="ALL">All Availabilities</option>
+          <option value="Available">Available Now</option>
+          <option value="Weekend">Weekends</option>
+        </select>
+      </div>
+
+      <!-- Volunteers Grid -->
+      <div class="volunteers-grid" id="volunteers-grid">
+        <!-- Rendered dynamically via app.js -->
+      </div>
+
+      <!-- Active Connection Requests Timeline Section -->
+      <div class="connection-requests-section">
+        <div class="section-title-wrapper" style="margin-top: 3rem; text-align: left;">
+          <h3><i class="fa-solid fa-network-wired text-cyan"></i> Active Community Connection Requests</h3>
+          <p>Tracking civic issues assigned to volunteer taskforces.</p>
+        </div>
+
+        <div id="requests-list-container" class="requests-list">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 05: VOICE AI ASSISTANT -->
+    <section id="view-voice" class="view-page">
+      <div class="hero-voice-section">
+        <div class="voice-card">
+          <div class="voice-header">
+            <h2><i class="fa-solid fa-wand-magic-sparkles text-gradient"></i> Civic Voice AI Assistant</h2>
+            <p>Speak your issue naturally (e.g., "Report a dangerous pothole on 5th Avenue", "Garbage uncollected in Oakwood park").</p>
+          </div>
+
+          <!-- Mic Controls & Audio Canvas -->
+          <div class="voice-interactive-box">
+            <div class="mic-wrapper">
+              <div class="pulse-ring ring-1" id="ring-1"></div>
+              <div class="pulse-ring ring-2" id="ring-2"></div>
+              <button id="mic-btn" class="mic-button" onclick="toggleVoiceRecording()">
+                <i class="fa-solid fa-microphone" id="mic-icon"></i>
+              </button>
+            </div>
+
+            <div class="voice-feedback" id="voice-feedback">
+              <span class="state-label" id="mic-state-label">Click Microphone to Start Speaking</span>
+              <canvas id="audio-visualizer" width="320" height="45"></canvas>
+            </div>
+          </div>
+
+          <!-- Language & Text Fallback Input Bar -->
+          <div class="text-input-bar">
+            <select id="language-select" class="lang-dropdown">
+              <option value="en-US"> English (US)</option>
+              <option value="es-ES"> Español</option>
+              <option value="hi-IN"> हिंदी (Hindi)</option>
+            </select>
+            
+            <div class="input-wrapper">
+              <i class="fa-solid fa-comment-dots input-icon"></i>
+              <input type="text" id="voice-text-input" placeholder="Or type your civic issue here..." onkeypress="handleInputKeyPress(event)">
+              <button class="btn btn-icon" title="Clear text" onclick="clearVoiceInput()">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+
+            <button class="btn btn-accent" id="send-btn" onclick="sendVoiceQuery()">
+              <i class="fa-solid fa-paper-plane"></i> Process AI Query
+            </button>
+          </div>
+
+          <!-- AI Response Card with Explainable AI -->
+          <div class="ai-response-card" id="ai-response-card" style="display: none;">
+            <div class="ai-card-header">
+              <div class="ai-avatar"><i class="fa-solid fa-robot"></i></div>
+              <div class="ai-header-info">
+                <h4>AI Analysis Result</h4>
+                <span class="ai-tag" id="ai-intent-tag">CIVIC_REPORT</span>
+              </div>
+              <button class="btn btn-speaker" onclick="speakAiResponse()">
+                <i class="fa-solid fa-volume-high" id="speaker-icon"></i> Listen
+              </button>
+            </div>
+
+            <div class="ai-card-body">
+              <p class="ai-text" id="ai-response-text"></p>
+
+              <!-- Confidence Meters -->
+              <div class="confidence-grid">
+                <div class="meter-box">
+                  <span class="meter-label">Category Match:</span>
+                  <span class="meter-val text-cyan" id="ai-cat-confidence">94%</span>
+                </div>
+                <div class="meter-box">
+                  <span class="meter-label">Priority Confidence:</span>
+                  <span class="meter-val text-rose" id="ai-prio-confidence">88%</span>
+                </div>
+              </div>
+
+              <!-- Details Grid -->
+              <div class="ai-details-grid">
+                <div class="ai-detail-item">
+                  <span class="detail-label">Category:</span>
+                  <span class="detail-val" id="ai-category">--</span>
+                </div>
+                <div class="ai-detail-item">
+                  <span class="detail-label">Department:</span>
+                  <span class="detail-val" id="ai-department">--</span>
+                </div>
+                <div class="ai-detail-item">
+                  <span class="detail-label">Suggested Priority:</span>
+                  <span class="detail-val" id="ai-priority">--</span>
+                </div>
+              </div>
+
+              <!-- Explainable AI Factors Accordion -->
+              <div class="explainable-accordion">
+                <div class="accordion-title" onclick="toggleAccordion('ai-reasoning-body')">
+                  <span><i class="fa-solid fa-circle-info text-cyan"></i> How AI Decided This Priority & Category</span>
+                  <i class="fa-solid fa-chevron-down"></i>
+                </div>
+                <div id="ai-reasoning-body" class="accordion-content" style="display: block;">
+                  <ul id="ai-factors-list" class="factors-list"></ul>
+                </div>
+              </div>
+
+              <div class="ai-action-footer">
+                <button class="btn btn-success btn-lg" onclick="submitAiVoiceReport()">
+                  <i class="fa-solid fa-file-circle-check"></i> File Official Civic Complaint Now
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 06: CITIZEN DASHBOARD -->
+    <section id="view-citizen" class="view-page">
+      <div class="page-header">
+        <div>
+          <span class="badge-tag">CITIZEN PORTAL</span>
+          <h2>Citizen Dashboard</h2>
+          <p>Welcome back, <strong id="citizen-welcome-name">Sarah Jenkins</strong> (<span id="citizen-ward-name">Ward 4</span>)</p>
+        </div>
+        <button class="btn btn-primary" onclick="openNewReportModal()">
+          <i class="fa-solid fa-plus"></i> Submit New Issue
+        </button>
+      </div>
+
+      <!-- Dashboard Cards -->
+      <div class="dashboard-metrics-grid">
+        <div class="metric-card">
+          <div class="metric-icon icon-blue"><i class="fa-solid fa-folder-open"></i></div>
+          <div class="metric-info">
+            <span class="metric-value" id="c-stat-total">0</span>
+            <span class="metric-label">My Reports</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon icon-yellow"><i class="fa-solid fa-hourglass-half"></i></div>
+          <div class="metric-info">
+            <span class="metric-value" id="c-stat-pending">0</span>
+            <span class="metric-label">Pending Review</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon icon-purple"><i class="fa-solid fa-person-digging"></i></div>
+          <div class="metric-info">
+            <span class="metric-value" id="c-stat-progress">0</span>
+            <span class="metric-label">In Progress</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon icon-green"><i class="fa-solid fa-circle-check"></i></div>
+          <div class="metric-info">
+            <span class="metric-value" id="c-stat-resolved">0</span>
+            <span class="metric-label">Resolved Issues</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- My Complaints List Container -->
+      <div class="panel-card" style="margin-top: 2rem;">
+        <div class="card-header-styled">
+          <i class="fa-solid fa-list-check"></i> My Submitted Civic Complaints
+        </div>
+        <div id="citizen-complaints-grid" class="reports-grid">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 07: ADMIN COMMAND CENTER -->
+    <section id="view-admin" class="view-page">
+      <div class="page-header">
+        <div>
+          <span class="badge-tag admin-badge">MUNICIPAL COMMAND CENTER</span>
+          <h2>Civic Operations Command Center</h2>
+          <p>Real-time municipal dashboard for complaint management, department assignments, and safety analytics.</p>
+        </div>
+      </div>
+
+      <!-- KPI Indicators Bar -->
+      <div class="admin-kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-title">Total Reports</span>
+          <span class="kpi-num" id="admin-stat-total">0</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-title">Open & Pending</span>
+          <span class="kpi-num text-amber" id="admin-stat-pending">0</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-title">High Priority Hazards</span>
+          <span class="kpi-num text-rose" id="admin-stat-high">0</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-title">In Progress</span>
+          <span class="kpi-num text-purple" id="admin-stat-progress">0</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-title">Resolved</span>
+          <span class="kpi-num text-emerald" id="admin-stat-resolved">0</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-title">Duplicate Alerts</span>
+          <span class="kpi-num text-cyan" id="admin-stat-dup">0</span>
+        </div>
+      </div>
+
+      <!-- Chart Analytics Visuals -->
+      <div class="charts-grid">
+        <div class="chart-card">
+          <h4>Complaints Distribution by Category</h4>
+          <div class="chart-box"><canvas id="categoryChart"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <h4>Priority & Status Breakdown</h4>
+          <div class="chart-box"><canvas id="statusChart"></canvas></div>
+        </div>
+      </div>
+
+      <!-- Admin Complaints Management Table -->
+      <div class="panel-card" style="margin-top: 2rem;">
+        <div class="card-header-styled">
+          <div><i class="fa-solid fa-table-list"></i> Municipal Complaints Registry</div>
+          <div class="table-search">
+            <input type="text" id="admin-search" placeholder="Filter by ID, title, ward..." onkeyup="filterAdminTable()">
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Title & Category</th>
+                <th>Priority</th>
+                <th>Location</th>
+                <th>Reporter</th>
+                <th>Assigned Department</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-table-body">
+              <!-- Rendered dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL 01: COMPLAINT DETAIL & TIMELINE VIEW -->
+  <div class="modal-overlay" id="complaint-detail-modal">
+    <div class="modal-content modal-lg">
+      <div class="modal-header">
+        <div>
+          <span class="badge-tag" id="detail-category-tag">Category</span>
+          <h3 id="detail-title">Complaint Detail</h3>
+          <span class="id-code" id="detail-id">REP-1001</span>
+        </div>
+        <button class="btn-close" onclick="closeComplaintDetailModal()">&times;</button>
+      </div>
+
+      <div class="modal-body-scroll">
+        <div class="detail-grid">
+          <!-- Left Details -->
+          <div>
+            <div class="detail-section">
+              <label class="detail-section-label">Description</label>
+              <p id="detail-description" class="detail-text"></p>
+            </div>
+
+            <!-- Voice Transcript Note if available -->
+            <div id="detail-voice-box" class="voice-note-box" style="display:none;">
+              <i class="fa-solid fa-quote-left text-cyan"></i>
+              <span id="detail-voice-text"></span>
+            </div>
+
+            <!-- Photo Evidence Preview -->
+            <div class="detail-section">
+              <label class="detail-section-label">Photo Evidence</label>
+              <div id="detail-photo-container" class="photo-display-box"></div>
+            </div>
+
+            <!-- Location Details -->
+            <div class="detail-section">
+              <label class="detail-section-label">Location & Coordinates</label>
+              <div class="location-box">
+                <i class="fa-solid fa-location-dot text-rose"></i>
+                <span id="detail-location">5th Ave & Elm St</span>
+                <span class="coords-tag" id="detail-coords">(Lat: 13.0839, Lng: 80.2700)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right AI Breakdown & Status -->
+          <div>
+            <div class="ai-insight-box">
+              <h4><i class="fa-solid fa-brain text-cyan"></i> AI Classification & Confidence</h4>
+              <div class="ai-meta-row">
+                <span>Category Confidence:</span>
+                <strong class="text-cyan" id="detail-cat-conf">96%</strong>
+              </div>
+              <div class="ai-meta-row">
+                <span>Priority Confidence:</span>
+                <strong class="text-rose" id="detail-prio-conf">92%</strong>
+              </div>
+              <div class="ai-meta-row">
+                <span>Assigned Department:</span>
+                <strong id="detail-dept">Public Works</strong>
+              </div>
+
+              <!-- Duplicate Match Indicator -->
+              <div id="detail-dup-box" class="dup-info-pill" style="display:none;">
+                <i class="fa-solid fa-copy"></i>
+                <span id="detail-dup-text">Duplicate Analysis: No duplicate issues found.</span>
+              </div>
+            </div>
+
+            <!-- Chronological Interactive Timeline -->
+            <div class="timeline-section">
+              <h4><i class="fa-solid fa-clock-rotate-left text-cyan"></i> Resolution Timeline</h4>
+              <div class="timeline-stepper" id="detail-timeline">
+                <!-- Rendered dynamically -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeComplaintDetailModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 02: CREATE NEW COMPLAINT MODAL -->
+  <div class="modal-overlay" id="new-report-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-bullhorn text-cyan"></i> Submit Civic Complaint</h3>
+        <button class="btn-close" onclick="closeNewReportModal()">&times;</button>
+      </div>
+
+      <form id="new-report-form" onsubmit="handleManualReportSubmit(event)">
+        <div class="form-group">
+          <label>Issue Title *</label>
+          <input type="text" id="manual-title" required placeholder="e.g. Broken Streetlight outside 142 Pine St">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Category *</label>
+            <select id="manual-category" required>
+              <option value="Roads & Infrastructure">Roads & Infrastructure</option>
+              <option value="Sanitation & Waste">Sanitation & Waste</option>
+              <option value="Water & Utilities">Water & Utilities</option>
+              <option value="Public Lighting">Public Lighting</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Priority</label>
+            <select id="manual-priority">
+              <option value="Low">Low</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="High">High</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Location / Ward *</label>
+          <input type="text" id="manual-location" required placeholder="e.g. 142 Pine Street, Ward 5">
+        </div>
+
+        <div class="form-group">
+          <label>Description *</label>
+          <textarea id="manual-description" rows="3" required placeholder="Provide clear details of the civic hazard..."></textarea>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" onclick="closeNewReportModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Submit Complaint</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 03: COMMUNITY HELPER CONNECT MODAL -->
+  <div class="modal-overlay" id="community-connect-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-hand-holding-heart text-emerald"></i> Connect with Community Helper</h3>
+        <button class="btn-close" onclick="closeCommunityConnectModal()">&times;</button>
+      </div>
+
+      <form id="community-connect-form" onsubmit="handleCommunityConnectSubmit(event)">
+        <input type="hidden" id="conn-vol-id">
+        <div class="form-group">
+          <label>Selected Volunteer Taskforce</label>
+          <input type="text" id="conn-vol-name" readonly class="read-only-input">
+        </div>
+
+        <div class="form-group">
+          <label>Link to Existing Civic Complaint</label>
+          <select id="conn-complaint-select">
+            <!-- Rendered dynamically -->
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Type of Volunteer Assistance Needed *</label>
+          <input type="text" id="conn-type" required placeholder="e.g. Placement of safety reflector cones, local cleanup team">
+        </div>
+
+        <div class="form-group">
+          <label>Message to Volunteer Group *</label>
+          <textarea id="conn-message" rows="3" required placeholder="Explain how the volunteer squad can assist..."></textarea>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" onclick="closeCommunityConnectModal()">Cancel</button>
+          <button type="submit" class="btn btn-success"><i class="fa-solid fa-paper-plane"></i> Send Request</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Google Maps Integration & Client Application Script -->
+  <script src="app.js"></script>
+</body>
+</html>
